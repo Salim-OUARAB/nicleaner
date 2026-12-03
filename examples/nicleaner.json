@@ -1,0 +1,43 @@
+{
+  "pipelines": [
+    {
+      "name": "spm",
+      "subjects": "derivatives/spm/sub-*",
+      "keep": [
+        "anat/sub-*_T1w.nii",
+        "anat/*_seg8.mat",
+        "func/sub-*_bold.nii",
+        "func/swra*.nii",
+        "func/rp_*.txt"
+      ],
+      "intermediate": [
+        "func/a*.nii",
+        "func/ra*.nii",
+        "func/wra*.nii",
+        "func/mean*.nii",
+        "anat/c[1-5]*.nii",
+        "anat/m*.nii"
+      ]
+    },
+    {
+      "name": "freesurfer",
+      "subjects": "derivatives/freesurfer/sub-*",
+      "keep": [
+        "mri/orig/*",
+        "mri/*.mgz",
+        "mri/transforms/*",
+        "surf/*",
+        "label/*",
+        "stats/*",
+        "scripts/*",
+        "tmp/control.dat"
+      ],
+      "intermediate": [
+        "tmp/*",
+        "trash/*",
+        "surf/*.nofix",
+        "mri/transforms/talairach.m3z"
+      ]
+    }
+  ]
+}
